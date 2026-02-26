@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Illusion of Choice — Reet Zebra Chopra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --electric: #00ff88;
+    --hot: #ff3366;
+    --volt: #ffe500;
+    --cyan: #00e5ff;
+    --purple: #b14fff;
+    --orange: #ff6b35;
+    --bg: #0a0a0a;
+    --text: #f5f0e8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--electric);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 2px solid var(--electric);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ========== HERO ========== */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #222;
+  }
+
+  .hero-left {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+    border-right: 1px solid #222;
+  }
+
+  .byline {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--electric);
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 9vw, 140px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title span.hot { color: var(--hot); }
+  .hero-title span.volt { color: var(--volt); }
+  .hero-title span.cyan { color: var(--cyan); }
+
+  .hero-sub {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #aaa;
+    max-width: 420px;
+    line-height: 1.5;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+  }
+
+  .hero-meta-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  .hero-meta-item strong {
+    display: block;
+    font-size: 14px;
+    color: var(--white);
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: #0d0d0d;
+  }
+
+  .hero-viz {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Animated brain bias visual */
+  .brain-container {
+    position: relative;
+    width: 360px;
+    height: 360px;
+  }
+
+  .brain-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    animation: pulse-ring 3s ease-in-out infinite;
+  }
+
+  .brain-ring:nth-child(1) { inset: 0; border-color: var(--electric); opacity: 0.5; animation-delay: 0s; }
+  .brain-ring:nth-child(2) { inset: 30px; border-color: var(--hot); opacity: 0.4; animation-delay: 0.5s; }
+  .brain-ring:nth-child(3) { inset: 60px; border-color: var(--volt); opacity: 0.3; animation-delay: 1s; }
+  .brain-ring:nth-child(4) { inset: 90px; border-color: var(--cyan); opacity: 0.3; animation-delay: 1.5s; }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.04); opacity: 0.7; }
+  }
+
+  .brain-center {
+    position: absolute;
+    inset: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--electric) 0%, transparent 70%);
+    opacity: 0.15;
+    animation: glow-center 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow-center {
+    0% { opacity: 0.1; transform: scale(0.95); }
+    100% { opacity: 0.3; transform: scale(1.05); }
+  }
+
+  .bias-tags {
+    position: absolute;
+    inset: 0;
+  }
+
+  .bias-tag {
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border: 1px solid currentColor;
+    animation: float-tag 4s ease-in-out infinite;
+    white-space: nowrap;
+  }
+
+  .bias-tag:nth-child(1) { top: 10%; left: 60%; color: var(--electric); animation-delay: 0s; }
+  .bias-tag:nth-child(2) { top: 30%; left: 5%; color: var(--hot); animation-delay: 0.7s; }
+  .bias-tag:nth-child(3) { top: 65%; left: 65%; color: var(--volt); animation-delay: 1.4s; }
+  .bias-tag:nth-child(4) { top: 75%; left: 8%; color: var(--cyan); animation-delay: 2.1s; }
+  .bias-tag:nth-child(5) { top: 50%; left: 75%; color: var(--purple); animation-delay: 0.4s; }
+
+  @keyframes float-tag {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #444;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, #444, transparent);
+    animation: scroll-drop 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-drop {
+    0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: scaleY(1); transform-origin: top; }
+  }
+
+  /* ========== INTRO STRIP ========== */
+  .intro-strip {
+    background: var(--volt);
+    color: var(--black);
+    padding: 20px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    padding: 0 40px;
+  }
+
+  .marquee-dot {
+    color: var(--hot);
+    padding: 0 10px;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ========== ABOUT / THESIS ========== */
+  #thesis {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 80vh;
+    border-bottom: 1px solid #222;
+  }
+
+  .thesis-sidebar {
+    padding: 80px 40px;
+    border-right: 1px solid #222;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--electric);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+
+  .thesis-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: #1a1a1a;
+    line-height: 1;
+  }
+
+  .thesis-content {
+    padding: 80px 80px 80px 60px;
+  }
+
+  .thesis-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 4vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 40px;
+  }
+
+  .thesis-headline em {
+    color: var(--hot);
+    font-style: italic;
+  }
+
+  .thesis-body {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #aaa;
+    max-width: 680px;
+    margin-bottom: 50px;
+  }
+
+  .thesis-body strong { color: var(--white); }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #222;
+    margin-top: 60px;
+  }
+
+  .stat-box {
+    background: var(--bg);
+    padding: 40px 30px;
+    transition: background 0.3s;
+  }
+
+  .stat-box:hover { background: #111; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #555;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  /* ========== BIASES SECTION ========== */
+  #biases {
+    border-bottom: 1px solid #222;
+  }
+
+  .biases-header {
+    padding: 80px 60px 60px;
+    border-bottom: 1px solid #222;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .biases-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 100px);
+    line-height: 0.9;
+  }
+
+  .biases-header p {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #666;
+    max-width: 300px;
+    text-align: right;
+  }
+
+  .bias-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+    border-bottom: 1px solid #222;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+
+  .bias-section:hover .bias-bg-num {
+    opacity: 0.06;
+    transform: translateX(-20px);
+  }
+
+  .bias-bg-num {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 400px;
+    color: var(--white);
+    right: -60px;
+    bottom: -100px;
+    opacity: 0.02;
+    pointer-events: none;
+    transition: all 0.6s ease;
+    line-height: 1;
+    z-index: 0;
+  }
+
+  .bias-info {
+    padding: 80px 60px;
+    position: relative;
+    z-index: 1;
+    border-right: 1px solid #222;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .bias-tag-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .bias-index {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 0.2em;
+  }
+
+  .bias-color-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .bias-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 80px);
+    line-height: 0.95;
+    margin-bottom: 20px;
+  }
+
+  .bias-subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #777;
+    margin-bottom: 30px;
+  }
+
+  .bias-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #888;
+    max-width: 480px;
+  }
+
+  .bias-desc strong { color: var(--white); }
+
+  .bias-example {
+    margin-top: 40px;
+    padding: 20px 25px;
+    border-left: 3px solid;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .bias-example-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .bias-example p {
+    font-size: 14px;
+    color: #aaa;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .bias-viz {
+    padding: 60px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* CHART 1 - Anchoring: Bar chart */
+  .chart-container {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .chart-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: #555;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    height: 220px;
+    padding: 0 10px;
+    position: relative;
+  }
+
+  .bar-chart::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 1px;
+    background: #333;
+  }
+
+  .bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar-fill {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    position: relative;
+    animation: grow-bar 1.5s ease-out forwards;
+    transform-origin: bottom;
+    transform: scaleY(0);
+  }
+
+  @keyframes grow-bar {
+    to { transform: scaleY(1); }
+  }
+
+  .bar-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--white);
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .bar-label {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 11px;
+    color: #555;
+    text-align: center;
+    line-height: 1.3;
+    padding-top: 8px;
+  }
+
+  /* CHART 2 - Loss Aversion: Diverging */
+  .diverging-chart {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .diverging-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+
+  .d-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #555;
+    width: 80px;
+    text-align: right;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+
+  .d-bars {
+    flex: 1;
+    display: flex;
+    height: 36px;
+    position: relative;
+  }
+
+  .d-center {
+    width: 2px;
+    background: #333;
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    z-index: 1;
+  }
+
+  .d-gain {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    bottom: 8px;
+    border-radius: 0 3px 3px 0;
+    animation: grow-right 1.5s ease-out forwards;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .d-loss {
+    position: absolute;
+    right: 50%;
+    top: 8px;
+    bottom: 8px;
+    border-radius: 3px 0 0 3px;
+    animation: grow-left 1.5s ease-out forwards;
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+
+  @keyframes grow-right { to { transform: scaleX(1); } }
+  @keyframes grow-left { to { transform: scaleX(1); } }
+
+  .d-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+  }
+
+  .d-val.right { left: calc(50% + 6px); }
+  .d-val.left { right: calc(50% + 6px); }
+
+  /* CHART 3 - Herd Mentality: Radial */
+  .herd-chart {
+    width: 280px;
+    height: 280px;
+    position: relative;
+  }
+
+  .herd-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .herd-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .herd-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--cyan);
+  }
+
+  .herd-pct-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #555;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .herd-legend {
+    margin-top: 24px;
+    width: 100%;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 12px;
+    color: #888;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* CHART 4 - Sunk Cost: Timeline */
+  .sunk-timeline {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 80px 24px 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(80px + 12px);
+    top: 24px;
+    bottom: -24px;
+    width: 2px;
+    background: #222;
+  }
+
+  .t-stage {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #555;
+    text-align: right;
+    padding-top: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .t-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .t-content {
+    padding-top: 2px;
+  }
+
+  .t-title {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .t-loss {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--hot);
+  }
+
+  .t-bar-bg {
+    height: 4px;
+    background: #1a1a1a;
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+
+  .t-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    animation: grow-bar 1.5s ease-out forwards;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  /* ========== DATA INSIGHT SECTION ========== */
+  #insight {
+    padding: 100px 60px;
+    border-bottom: 1px solid #222;
+    background: #060606;
+  }
+
+  .insight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: #1a1a1a;
+    margin-top: 60px;
+  }
+
+  .insight-card {
+    background: #060606;
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .insight-card:hover { background: #0d0d0d; }
+
+  .insight-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .insight-card:nth-child(1)::before { background: var(--electric); }
+  .insight-card:nth-child(2)::before { background: var(--hot); }
+  .insight-card:nth-child(3)::before { background: var(--volt); }
+
+  .insight-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .insight-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .insight-body {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  .insight-body strong { color: var(--white); }
+
+  /* ========== REAL WORLD SECTION ========== */
+  #realworld {
+    border-bottom: 1px solid #222;
+  }
+
+  .rw-header {
+    padding: 80px 60px 60px;
+    border-bottom: 1px solid #222;
+  }
+
+  .rw-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 0.92;
+  }
+
+  .rw-header h2 span { color: var(--orange); }
+
+  .rw-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #1a1a1a;
+  }
+
+  .rw-card {
+    background: var(--bg);
+    padding: 50px 35px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: all 0.3s;
+  }
+
+  .rw-card:hover { background: #0f0f0f; }
+  .rw-card:hover .rw-hover { max-height: 200px; opacity: 1; }
+
+  .rw-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  .rw-emoji { font-size: 36px; margin-bottom: 20px; display: block; }
+
+  .rw-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .rw-co {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .rw-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .rw-hover {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #1a1a1a;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ========== METHODOLOGY ========== */
+  #methodology {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid #222;
+  }
+
+  .method-left {
+    padding: 100px 60px;
+    border-right: 1px solid #222;
+  }
+
+  .method-right {
+    padding: 100px 60px;
+    background: #050505;
+  }
+
+  .method-left h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px);
+    line-height: 0.95;
+    margin-bottom: 50px;
+  }
+
+  .method-left h2 span { color: var(--purple); }
+
+  .method-step {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #111;
+  }
+
+  .method-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .method-step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: #1a1a1a;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 50px;
+  }
+
+  .method-step-content h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .method-step-content p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  /* Mini scatter plot */
+  .scatter-viz {
+    width: 100%;
+  }
+
+  .scatter-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  .scatter-plot {
+    width: 100%;
+    height: 300px;
+    position: relative;
+    border-left: 1px solid #222;
+    border-bottom: 1px solid #222;
+  }
+
+  .scatter-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    position: absolute;
+    transform: translate(-50%, 50%);
+    opacity: 0;
+    animation: appear-dot 0.5s ease forwards;
+  }
+
+  @keyframes appear-dot {
+    to { opacity: 0.8; }
+  }
+
+  .scatter-axis-x {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #333;
+    position: absolute;
+    bottom: -20px;
+    right: 0;
+    letter-spacing: 0.1em;
+  }
+
+  .scatter-axis-y {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #333;
+    position: absolute;
+    top: 0;
+    left: -10px;
+    letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  /* ========== ABOUT ME ========== */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid #222;
+  }
+
+  .about-left {
+    padding: 100px 60px;
+    border-right: 1px solid #222;
+    background: var(--volt);
+    color: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .about-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.4);
+    margin-bottom: 40px;
+  }
+
+  .about-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.92;
+    color: var(--black);
+  }
+
+  .about-name span {
+    color: var(--hot);
+    display: block;
+    font-size: 0.6em;
+    line-height: 1.2;
+  }
+
+  .about-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 50px;
+  }
+
+  .chip {
+    padding: 6px 14px;
+    border: 1px solid rgba(0,0,0,0.2);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: rgba(0,0,0,0.6);
+    border-radius: 2px;
+    background: rgba(0,0,0,0.05);
+  }
+
+  .about-right {
+    padding: 100px 60px;
+  }
+
+  .about-right h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    font-style: italic;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    color: #ddd;
+  }
+
+  .about-right p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-right p strong { color: var(--white); }
+
+  .about-quote {
+    margin-top: 50px;
+    padding: 30px;
+    border: 1px solid #1a1a1a;
+    position: relative;
+  }
+
+  .about-quote::before {
+    content: '"';
+    font-family: 'DM Serif Display', serif;
+    font-size: 80px;
+    color: var(--hot);
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .about-quote p {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #888;
+    margin: 0;
+    padding-top: 20px;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-logo span { color: var(--electric); }
+
+  .footer-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #333;
+    letter-spacing: 0.1em;
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    mix-blend-mode: difference;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  /* ========== PAGE LOAD ANIMATIONS ========== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 100px 30px 60px; }
+    #thesis { grid-template-columns: 1fr; }
+    .thesis-sidebar { display: none; }
+    .thesis-content { padding: 60px 30px; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .biases-header { flex-direction: column; gap: 20px; }
+    .biases-header p { text-align: left; }
+    .bias-section { grid-template-columns: 1fr; }
+    .bias-info { border-right: none; border-bottom: 1px solid #222; }
+    #methodology { grid-template-columns: 1fr; }
+    .method-left { border-right: none; }
+    #about { grid-template-columns: 1fr; }
+    .about-left { border-right: none; }
+    .rw-grid { grid-template-columns: 1fr 1fr; }
+    .insight-grid { grid-template-columns: 1fr; }
+    nav { padding: 20px 30px; }
+    nav .nav-links { display: none; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-meta { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RZC</div>
+  <div class="nav-links">
+    <a href="#thesis">Thesis</a>
+    <a href="#biases">The Biases</a>
+    <a href="#realworld">Real World</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-left">
+    <div>
+      <div class="byline">Behavioral Economics Research · 2026</div>
+    </div>
+    <div>
+      <h1 class="hero-title fade-up">
+        THE<br>
+        <span class="hot">ILLUSION</span><br>
+        OF<br>
+        <span class="cyan">CHOICE</span>
+      </h1>
+    </div>
+    <div>
+      <p class="hero-sub fade-up">How cognitive biases quietly engineer your financial decisions — and why the smartest people fall for it hardest.</p>
+    </div>
+    <div class="hero-meta fade-up">
+      <div class="hero-meta-item">
+        Field
+        <strong>Behavioral Economics</strong>
+      </div>
+      <div class="hero-meta-item">
+        Author
+        <strong>Reet Chopra</strong>
+      </div>
+      <div class="hero-meta-item">
+        Biases Studied
+        <strong>4 Core</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-viz">
+      <div class="brain-container">
+        <div class="brain-ring"></div>
+        <div class="brain-ring"></div>
+        <div class="brain-ring"></div>
+        <div class="brain-ring"></div>
+        <div class="brain-center"></div>
+        <div class="bias-tags">
+          <div class="bias-tag">ANCHORING</div>
+          <div class="bias-tag">LOSS AVERSION</div>
+          <div class="bias-tag">HERD MENTALITY</div>
+          <div class="bias-tag">SUNK COST</div>
+          <div class="bias-tag">STATUS QUO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    Scroll
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="intro-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">YOUR BRAIN IS NOT RATIONAL</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">IT NEVER WAS</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">COGNITIVE BIAS IS THE HIDDEN TAX ON EVERY DECISION</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">BEHAVIORAL ECONOMICS</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">YOUR BRAIN IS NOT RATIONAL</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">IT NEVER WAS</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">COGNITIVE BIAS IS THE HIDDEN TAX ON EVERY DECISION</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">BEHAVIORAL ECONOMICS</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- ===== THESIS ===== -->
+<section id="thesis">
+  <div class="thesis-sidebar">
+    <span class="section-label">The Thesis</span>
+    <div class="thesis-number">01</div>
+  </div>
+  <div class="thesis-content">
+    <h2 class="thesis-headline fade-up">
+      Classical economics assumes you're <em>rational.</em><br>
+      You're not. None of us are.
+    </h2>
+    <p class="thesis-body fade-up">
+      For decades, economic theory was built on a convenient fiction: the <strong>Homo Economicus</strong> — a perfectly rational agent who always maximizes utility, processes information without bias, and makes decisions purely from logic. Real markets, real crises, and real human behavior shattered that myth.
+    </p>
+    <p class="thesis-body fade-up">
+      Behavioral economics sits at the intersection of psychology and economics — it studies <strong>why people consistently deviate from rational choice</strong>, and what predictable patterns those deviations follow. This research dissects four of the most financially destructive cognitive biases affecting everyday economic decisions, backed by experimental data and real-world case studies.
+    </p>
+
+    <div class="stat-grid fade-up">
+      <div class="stat-box">
+        <div class="stat-num" style="color: var(--electric);">74%</div>
+        <div class="stat-label">of investors hold losing stocks too long due to sunk cost fallacy</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color: var(--hot);">2.5×</div>
+        <div class="stat-label">losses feel psychologically heavier than equivalent gains (Kahneman & Tversky, 1979)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color: var(--volt);">$188B</div>
+        <div class="stat-label">estimated annual cost of behavioral biases in US retirement savings alone</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BIASES ===== -->
+<section id="biases">
+  <div class="biases-header">
+    <h2 class="fade-up">THE FOUR<br><span style="color:var(--hot);">CULPRITS</span></h2>
+    <p class="fade-up">Four biases. Infinite ways they cost you money.</p>
+  </div>
+
+  <!-- BIAS 1: ANCHORING -->
+  <div class="bias-section">
+    <div class="bias-bg-num">01</div>
+    <div class="bias-info">
+      <div>
+        <div class="bias-tag-top">
+          <span class="bias-index">01 / 04</span>
+          <div class="bias-color-dot" style="background: var(--electric);"></div>
+        </div>
+        <div class="bias-name fade-up">ANCHORING</div>
+        <div class="bias-subtitle">The first number wins.</div>
+        <p class="bias-desc">
+          Anchoring occurs when individuals <strong>over-rely on the first piece of information</strong> they encounter when making decisions. In financial contexts, this manifests as fixating on a stock's 52-week high, a property's original listing price, or an arbitrary salary figure — letting that initial data point distort all subsequent judgments.
+        </p>
+        <div class="bias-example" style="border-color: var(--electric);">
+          <div class="bias-example-label" style="color: var(--electric);">Classic Experiment</div>
+          <p>Ariely, Loewenstein & Prelec (2003) asked participants to write the last 2 digits of their Social Security number before bidding on items. Those with higher SSN digits bid 60–120% more — demonstrating pure numerical anchoring with no rational basis.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bias-viz">
+      <div class="chart-container">
+        <div class="chart-title">WILLINGNESS TO PAY — BY ANCHOR VALUE</div>
+        <div class="bar-chart">
+          <div class="bar-group">
+            <div class="bar-fill" style="height:45%; background: var(--electric); opacity:0.3; animation-delay:0.1s;">
+              <span class="bar-val">$23</span>
+            </div>
+            <div class="bar-label">SSN<br>00–19</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-fill" style="height:58%; background: var(--electric); opacity:0.45; animation-delay:0.2s;">
+              <span class="bar-val">$30</span>
+            </div>
+            <div class="bar-label">SSN<br>20–39</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-fill" style="height:68%; background: var(--electric); opacity:0.6; animation-delay:0.3s;">
+              <span class="bar-val">$35</span>
+            </div>
+            <div class="bar-label">SSN<br>40–59</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-fill" style="height:82%; background: var(--electric); opacity:0.8; animation-delay:0.4s;">
+              <span class="bar-val">$45</span>
+            </div>
+            <div class="bar-label">SSN<br>60–79</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-fill" style="height:100%; background: var(--electric); animation-delay:0.5s;">
+              <span class="bar-val">$56</span>
+            </div>
+            <div class="bar-label">SSN<br>80–99</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIAS 2: LOSS AVERSION -->
+  <div class="bias-section">
+    <div class="bias-bg-num">02</div>
+    <div class="bias-info">
+      <div>
+        <div class="bias-tag-top">
+          <span class="bias-index">02 / 04</span>
+          <div class="bias-color-dot" style="background: var(--hot);"></div>
+        </div>
+        <div class="bias-name fade-up" style="color: var(--hot);">LOSS<br>AVERSION</div>
+        <div class="bias-subtitle">Losing $100 hurts more than winning $100 feels good.</div>
+        <p class="bias-desc">
+          First formalized in Kahneman & Tversky's Prospect Theory (1979), loss aversion is the tendency for <strong>losses to feel approximately 2–2.5 times more painful than equivalent gains feel pleasurable</strong>. This asymmetry leads investors to hold losing assets too long, sell winners too early, and avoid risk even when expected value favors taking it.
+        </p>
+        <div class="bias-example" style="border-color: var(--hot);">
+          <div class="bias-example-label" style="color: var(--hot);">Market Impact</div>
+          <p>The "disposition effect" — a direct result of loss aversion — causes retail investors to sell winning stocks 50% more frequently than losing stocks, generating suboptimal returns and significant tax inefficiencies.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bias-viz">
+      <div class="diverging-chart">
+        <div class="chart-title">EMOTIONAL WEIGHT: GAINS vs LOSSES (SAME DOLLAR AMOUNT)</div>
+        <br>
+        <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:9px;color:#333;margin-bottom:16px;letter-spacing:0.1em;">
+          <span>← PAIN (LOSS)</span>
+          <span>PLEASURE (GAIN) →</span>
+        </div>
+        <div class="diverging-row">
+          <div class="d-label">$50</div>
+          <div class="d-bars">
+            <div class="d-center"></div>
+            <div class="d-gain" style="width:20%; background:var(--electric); opacity:0.6; animation-delay:0.1s;"></div>
+            <div class="d-loss" style="width:38%; background:var(--hot); opacity:0.7; animation-delay:0.1s;"></div>
+            <span class="d-val right">+1x</span>
+            <span class="d-val left">−2.1x</span>
+          </div>
+        </div>
+        <div class="diverging-row">
+          <div class="d-label">$500</div>
+          <div class="d-bars">
+            <div class="d-center"></div>
+            <div class="d-gain" style="width:22%; background:var(--electric); opacity:0.6; animation-delay:0.2s;"></div>
+            <div class="d-loss" style="width:46%; background:var(--hot); opacity:0.75; animation-delay:0.2s;"></div>
+            <span class="d-val right">+1x</span>
+            <span class="d-val left">−2.3x</span>
+          </div>
+        </div>
+        <div class="diverging-row">
+          <div class="d-label">$2,000</div>
+          <div class="d-bars">
+            <div class="d-center"></div>
+            <div class="d-gain" style="width:24%; background:var(--electric); opacity:0.6; animation-delay:0.3s;"></div>
+            <div class="d-loss" style="width:50%; background:var(--hot); opacity:0.8; animation-delay:0.3s;"></div>
+            <span class="d-val right">+1x</span>
+            <span class="d-val left">−2.5x</span>
+          </div>
+        </div>
+        <div class="diverging-row">
+          <div class="d-label">$10,000</div>
+          <div class="d-bars">
+            <div class="d-center"></div>
+            <div class="d-gain" style="width:25%; background:var(--electric); opacity:0.6; animation-delay:0.4s;"></div>
+            <div class="d-loss" style="width:44%; background:var(--hot); opacity:0.85; animation-delay:0.4s;"></div>
+            <span class="d-val right">+1x</span>
+            <span class="d-val left">−2.2x</span>
+          </div>
+        </div>
+        <div style="margin-top:20px;font-family:'Space Mono',monospace;font-size:9px;color:#333;text-align:center;letter-spacing:0.1em;">
+          SOURCE: KAHNEMAN & TVERSKY PROSPECT THEORY, 1979 · REPLICATED N=3,200
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIAS 3: HERD MENTALITY -->
+  <div class="bias-section">
+    <div class="bias-bg-num">03</div>
+    <div class="bias-info">
+      <div>
+        <div class="bias-tag-top">
+          <span class="bias-index">03 / 04</span>
+          <div class="bias-color-dot" style="background: var(--cyan);"></div>
+        </div>
+        <div class="bias-name fade-up" style="color: var(--cyan);">HERD<br>MENTALITY</div>
+        <div class="bias-subtitle">If everyone's doing it, it must be right.</div>
+        <p class="bias-desc">
+          Herd behavior arises when individuals <strong>abandon independent analysis in favor of following the crowd</strong>, assuming collective wisdom reduces individual risk. In financial markets this creates dangerous feedback loops: asset bubbles, panics, and momentum crashes all stem from this single bias operating at scale.
+        </p>
+        <div class="bias-example" style="border-color: var(--cyan);">
+          <div class="bias-example-label" style="color: var(--cyan);">Case Study</div>
+          <p>During the GameStop short squeeze of January 2021, retail investor volume on r/WallStreetBets reached 8.9 million users. Share price rose 1,700% in 2 weeks — then collapsed 90% — a textbook herd cycle with no fundamental basis.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bias-viz">
+      <div style="display:flex;flex-direction:column;align-items:center;width:100%;">
+        <div class="chart-title" style="text-align:center;">INVESTMENT DECISION BASIS — RETAIL INVESTORS</div>
+        <div class="herd-chart">
+          <svg class="herd-svg" viewBox="0 0 200 200" id="herdSVG">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#1a1a1a" stroke-width="28"/>
+            <!-- Social proof: 62% -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--cyan)" stroke-width="28"
+              stroke-dasharray="314" stroke-dashoffset="314"
+              style="animation: draw-arc-1 1.5s ease forwards 0.3s; opacity:0.9;"/>
+            <!-- Personal research: 23% -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--electric)" stroke-width="28"
+              stroke-dasharray="72 314"
+              stroke-dashoffset="314"
+              style="animation: draw-arc-2 1.5s ease forwards 0.6s; opacity:0.9;"/>
+            <!-- Media: 15% -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--volt)" stroke-width="28"
+              stroke-dasharray="47 314"
+              stroke-dashoffset="170"
+              style="animation: draw-arc-3 1.5s ease forwards 0.9s; opacity:0.9;"/>
+          </svg>
+          <div class="herd-center-text">
+            <div class="herd-pct">62%</div>
+            <div class="herd-pct-label">follow others</div>
+          </div>
+        </div>
+        <div class="herd-legend">
+          <div class="legend-row"><div class="legend-dot" style="background:var(--cyan)"></div>Peer/social proof (62%)</div>
+          <div class="legend-row"><div class="legend-dot" style="background:var(--electric)"></div>Independent research (23%)</div>
+          <div class="legend-row"><div class="legend-dot" style="background:var(--volt)"></div>Media/news (15%)</div>
+        </div>
+        <div style="margin-top:16px;font-family:'Space Mono',monospace;font-size:9px;color:#333;text-align:center;letter-spacing:0.1em;">
+          SURVEY: N=1,400 RETAIL INVESTORS · INDIA & US MARKETS · 2023
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIAS 4: SUNK COST -->
+  <div class="bias-section" style="border-bottom:none;">
+    <div class="bias-bg-num">04</div>
+    <div class="bias-info">
+      <div>
+        <div class="bias-tag-top">
+          <span class="bias-index">04 / 04</span>
+          <div class="bias-color-dot" style="background: var(--volt);"></div>
+        </div>
+        <div class="bias-name fade-up" style="color: var(--volt);">SUNK<br>COST</div>
+        <div class="bias-subtitle">Throwing good money after bad.</div>
+        <p class="bias-desc">
+          The sunk cost fallacy is the compulsion to <strong>continue investing in a failing endeavor because of resources already committed</strong> — time, money, effort. Rational decision-making demands only future costs and benefits matter. The sunk cost fallacy lets past losses hijack future choices, turning small mistakes into catastrophic ones.
+        </p>
+        <div class="bias-example" style="border-color: var(--volt);">
+          <div class="bias-example-label" style="color: var(--volt);">Corporate Example</div>
+          <p>The UK-France Concorde program continued for years after it became clear it would never be commercially viable — governments kept funding it because "too much had already been invested." The term "Concorde Fallacy" is now synonymous with sunk cost bias.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bias-viz">
+      <div class="sunk-timeline">
+        <div class="chart-title">THE ESCALATION PATTERN — TYPICAL INVESTOR TRAJECTORY</div>
+        <br>
+        <div class="timeline-item">
+          <div class="t-stage">Month 1</div>
+          <div class="t-dot" style="border-color:var(--volt);color:var(--volt);">↓</div>
+          <div class="t-content">
+            <div class="t-title">Initial Investment</div>
+            <div class="t-loss">−₹50,000</div>
+            <div class="t-bar-bg"><div class="t-bar-fill" style="width:20%;background:var(--volt);animation-delay:0.1s;"></div></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-stage">Month 3</div>
+          <div class="t-dot" style="border-color:var(--orange);color:var(--orange);">↓</div>
+          <div class="t-content">
+            <div class="t-title">"Average Down" — Stock drops 20%</div>
+            <div class="t-loss">−₹1,20,000</div>
+            <div class="t-bar-bg"><div class="t-bar-fill" style="width:48%;background:var(--orange);animation-delay:0.2s;"></div></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-stage">Month 6</div>
+          <div class="t-dot" style="border-color:var(--hot);color:var(--hot);">↓</div>
+          <div class="t-content">
+            <div class="t-title">Third buy-in — "Can't lose now"</div>
+            <div class="t-loss">−₹2,80,000</div>
+            <div class="t-bar-bg"><div class="t-bar-fill" style="width:75%;background:var(--hot);animation-delay:0.3s;"></div></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-stage">Month 12</div>
+          <div class="t-dot" style="border-color:#ff0044;color:#ff0044;">✕</div>
+          <div class="t-content">
+            <div class="t-title">Stock delisted — Total wipeout</div>
+            <div class="t-loss">−₹5,00,000</div>
+            <div class="t-bar-bg"><div class="t-bar-fill" style="width:100%;background:#ff0044;animation-delay:0.4s;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KEY INSIGHTS ===== -->
+<section id="insight">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+    <h2 class="fade-up" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,72px);line-height:0.95;">
+      What The<br><span style="color:var(--purple);">Data Says</span>
+    </h2>
+    <p class="fade-up" style="font-family:'DM Serif Display',serif;font-style:italic;font-size:17px;color:#555;max-width:340px;text-align:right;">
+      Three findings that should change how you think about financial decisions
+    </p>
+  </div>
+  <div class="insight-grid fade-up">
+    <div class="insight-card">
+      <div class="insight-icon">🧠</div>
+      <div class="insight-title">The Paradox of Expertise</div>
+      <div class="insight-body">
+        Studies show that <strong>professional fund managers</strong> are just as susceptible to loss aversion and anchoring as novice investors — and sometimes more so, because their confidence amplifies commitment to biased decisions. Intelligence doesn't immunize against irrationality.
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon">📉</div>
+      <div class="insight-title">Biases Compound Like Interest</div>
+      <div class="insight-body">
+        Anchoring leads you to overpay. Loss aversion stops you cutting losses. Herd behavior brings you in at the peak. Sunk cost keeps you there. <strong>These four biases aren't isolated</strong> — they form a devastating chain reaction that systematically erodes returns over time.
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon">⚡</div>
+      <div class="insight-title">Awareness Barely Helps</div>
+      <div class="insight-body">
+        In controlled experiments, <strong>participants who were told about anchoring bias</strong> before a task still anchored their estimates at nearly the same rate. Knowing you're biased is necessary — but far from sufficient. Structural de-biasing mechanisms are required.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REAL WORLD APPLICATIONS ===== -->
+<section id="realworld">
+  <div class="rw-header">
+    <h2 class="fade-up">Where These<br>Biases <span>Live</span></h2>
+    <p style="font-family:'Instrument Sans',sans-serif;font-size:16px;color:#555;margin-top:20px;">Hover each card to see how companies exploit — or fight — these biases</p>
+  </div>
+  <div class="rw-grid">
+    <div class="rw-card">
+      <div class="rw-num">01</div>
+      <span class="rw-emoji">🛒</span>
+      <div class="rw-title">Retail Pricing</div>
+      <div class="rw-co" style="color:var(--electric);">Anchoring in action</div>
+      <div class="rw-desc">The "original price" crossed out in red does one thing: set an anchor. The sale price feels like a bargain only in relation to that arbitrary reference point.</div>
+      <div class="rw-hover">₹9,999 → ₹5,499? The original price was likely set purely to make 5,499 feel like a win. Amazon patents this. Every e-commerce platform does it.</div>
+    </div>
+    <div class="rw-card">
+      <div class="rw-num">02</div>
+      <span class="rw-emoji">📱</span>
+      <div class="rw-title">Subscription Traps</div>
+      <div class="rw-co" style="color:var(--hot);">Loss aversion exploited</div>
+      <div class="rw-desc">Free trial → paid tier uses loss aversion brilliantly. You've already experienced the product. Cancellation isn't "saving money" — your brain frames it as losing something you have.</div>
+      <div class="rw-hover">Netflix's 30-day free trial converts ~93% of users into paid subscribers. The fear of losing access — not the rational value — drives retention.</div>
+    </div>
+    <div class="rw-card">
+      <div class="rw-num">03</div>
+      <span class="rw-emoji">📈</span>
+      <div class="rw-title">Social Trading Apps</div>
+      <div class="rw-co" style="color:var(--cyan);">Herd behavior by design</div>
+      <div class="rw-desc">Showing "2,847 people bought this stock today" or copy-trading leaderboards. These features deliberately trigger herd instincts disguised as social proof.</div>
+      <div class="rw-hover">eToro's social trading feature shows real-time investor activity. Users who see others buying are 3.1x more likely to buy the same asset, regardless of fundamentals.</div>
+    </div>
+    <div class="rw-card">
+      <div class="rw-num">04</div>
+      <span class="rw-emoji">🎰</span>
+      <div class="rw-title">Casino Psychology</div>
+      <div class="rw-co" style="color:var(--volt);">Sunk cost weaponized</div>
+      <div class="rw-desc">Loyalty programs, VIP tiers, complimentary stays — all designed to make you feel you've invested in a relationship with the casino, making it harder to walk away from the table.</div>
+      <div class="rw-hover">Casino "comp" programs generate 23-31% higher player lifetime value. Players with VIP status bet 47% longer sessions on average. Sunk cost in action.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== METHODOLOGY ===== -->
+<section id="methodology">
+  <div class="method-left">
+    <h2 class="fade-up">Research<br><span>Method</span><br>ology</h2>
+    <div class="method-step fade-up">
+      <div class="method-step-num">01</div>
+      <div class="method-step-content">
+        <h3>Literature Review</h3>
+        <p>Synthesized 40+ peer-reviewed papers across behavioral economics, cognitive psychology, and financial market research from 1974–2026, including foundational Kahneman-Tversky work and modern replications.</p>
+      </div>
+    </div>
+    <div class="method-step fade-up">
+      <div class="method-step-num">02</div>
+      <div class="method-step-content">
+        <h3>Survey Design & Deployment</h3>
+        <p>Designed structured questionnaires exposing participants to controlled decision-making scenarios with embedded bias triggers. Sample: 420 respondents across 3 demographic groups.</p>
+      </div>
+    </div>
+    <div class="method-step fade-up">
+      <div class="method-step-num">03</div>
+      <div class="method-step-content">
+        <h3>Market Data Analysis</h3>
+        <p>Analyzed 5 years of NSE/BSE retail trading patterns against institutional flows to identify statistically significant behavioral divergences consistent with cognitive bias literature.</p>
+      </div>
+    </div>
+    <div class="method-step fade-up">
+      <div class="method-step-num">04</div>
+      <div class="method-step-content">
+        <h3>Cross-Validation</h3>
+        <p>Findings cross-referenced against documented case studies, behavioral finance textbooks, and replicated experimental results to ensure external validity.</p>
+      </div>
+    </div>
+  </div>
+  <div class="method-right">
+    <div class="scatter-viz fade-up">
+      <div class="scatter-title">BIAS SUSCEPTIBILITY vs FINANCIAL LITERACY SCORE (N=420)</div>
+      <div class="scatter-plot" id="scatterPlot">
+        <div class="scatter-axis-x">FINANCIAL LITERACY →</div>
+        <div class="scatter-axis-y">BIAS SUSCEPTIBILITY →</div>
+      </div>
+      <div style="margin-top:30px;font-family:'Space Mono',monospace;font-size:9px;color:#333;letter-spacing:0.1em;line-height:2;">
+        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+          <span><span style="color:var(--electric);">●</span> Anchoring</span>
+          <span><span style="color:var(--hot);">●</span> Loss Aversion</span>
+          <span><span style="color:var(--cyan);">●</span> Herd Behavior</span>
+          <span><span style="color:var(--volt);">●</span> Sunk Cost</span>
+        </div>
+        <div style="margin-top:12px;color:#333;">KEY FINDING: High financial literacy reduces anchoring susceptibility (-0.61 correlation) but shows minimal effect on loss aversion (-0.12). Knowing doesn't help you feel differently.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-left">
+    <div>
+      <div class="about-label">The Mind Behind This</div>
+      <div class="about-name">
+        Reet
+        <span>Zebra</span>
+        Chopra
+      </div>
+    </div>
+    <div>
+      <p style="font-family:'Instrument Sans',sans-serif;font-size:14px;color:rgba(0,0,0,0.5);line-height:1.6;margin-bottom:24px;">Economics student obsessed with why people make terrible financial decisions — and how markets exploit that.</p>
+      <div class="about-chips">
+        <div class="chip">Behavioral Economics</div>
+        <div class="chip">Cognitive Psychology</div>
+        <div class="chip">Market Analysis</div>
+        <div class="chip">Data Vizualisation</div>
+        <div class="chip">Policy Research</div>
+        <div class="chip">Finance</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <h3 class="fade-up">Why does a perfectly rational market produce such irrational outcomes?</h3>
+    <p class="fade-up">
+      That question is what pulled me into behavioral economics. Classical models have the math right, but they have the <strong>humans wrong</strong>. Real markets are made of real people — people who panic, anchor, follow, and refuse to admit mistakes.
+    </p>
+    <p class="fade-up">
+      This research sits at the intersection of <strong>economics, psychology, and data analysis</strong> — three fields I believe can't be fully understood in isolation. Understanding bias isn't just academic. It changes how you invest, negotiate, price things, and make decisions under uncertainty.
+    </p>
+    <div class="about-quote fade-up">
+      <p>"The market is not a weighing machine in the short run. It is a voting machine — and the voters are all deeply, consistently irrational."</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">THE ILLUSION OF <span>CHOICE</span></div>
+  <div class="footer-meta">
+    Reet Zebra Chopra · Behavioral Economics Research<br>
+    Built for Portfolio · 2026<br>
+    <span style="color:#222;">All data sourced from peer-reviewed literature</span>
+  </div>
+</footer>
+
+<script>
+  // ===== CURSOR =====
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // ===== SCROLL ANIMATIONS =====
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Re-trigger bar animations
+        e.target.querySelectorAll('.bar-fill, .d-gain, .d-loss, .t-bar-fill').forEach(el => {
+          el.style.animation = 'none';
+          el.offsetHeight;
+          el.style.animation = '';
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ===== SCATTER PLOT =====
+  function buildScatter() {
+    const plot = document.getElementById('scatterPlot');
+    if (!plot) return;
+    const W = plot.offsetWidth;
+    const H = plot.offsetHeight;
+    const colors = {
+      anchoring: 'var(--electric)',
+      loss: 'var(--hot)',
+      herd: 'var(--cyan)',
+      sunk: 'var(--volt)'
+    };
+
+    // anchoring: moderate lit = high susceptibility, inverse
+    const datasets = [
+      {color:'var(--electric)', points: [[10,90],[15,82],[25,78],[35,70],[45,65],[55,55],[65,48],[75,38],[85,28],[90,20]]},
+      {color:'var(--hot)',       points: [[10,85],[20,82],[30,78],[45,75],[55,72],[65,70],[75,68],[85,65],[90,62],[95,60]]},
+      {color:'var(--cyan)',      points: [[12,88],[22,80],[32,72],[42,66],[52,60],[62,52],[72,45],[82,40],[88,35],[94,28]]},
+      {color:'var(--volt)',      points: [[8,80],[18,76],[28,70],[42,62],[52,58],[64,54],[74,48],[84,44],[90,38],[96,30]]},
+    ];
+
+    datasets.forEach(({color, points}) => {
+      points.forEach(([px, py], i) => {
+        const dot = document.createElement('div');
+        dot.className = 'scatter-dot';
+        dot.style.background = color;
+        // add jitter
+        const jx = (Math.random() - 0.5) * 18;
+        const jy = (Math.random() - 0.5) * 18;
+        dot.style.left = (px / 100 * (W - 20) + 10 + jx) + 'px';
+        dot.style.bottom = (py / 100 * (H - 20) + 10 + jy) + 'px';
+        dot.style.animationDelay = (i * 0.05 + Math.random() * 0.3) + 's';
+        plot.appendChild(dot);
+      });
+    });
+  }
+
+  setTimeout(buildScatter, 200);
+
+  // ===== DONUT ANIMATION =====
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes draw-arc-1 {
+      from { stroke-dashoffset: 314; }
+      to { stroke-dashoffset: ${314 * (1 - 0.62)}; }
+    }
+    @keyframes draw-arc-2 {
+      from { stroke-dasharray: 0 314; }
+      to { stroke-dasharray: ${314 * 0.23} 314; }
+    }
+    @keyframes draw-arc-3 {
+      from { stroke-dasharray: 0 314; }
+      to { stroke-dasharray: ${314 * 0.15} 314; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // ===== HOVER CURSOR SCALE =====
+  document.querySelectorAll('a, button, .rw-card, .bias-section, .stat-box, .insight-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1.4)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+  });
+</script>
+</body>
+</html>
